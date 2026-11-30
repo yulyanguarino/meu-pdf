@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+backend/build/
+backend/dist/
+*.spec.bak
+
+# Node
+node_modules/
+frontend/dist/
+desktop/dist/
+desktop/resources/
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+.env
+.vscode/
+release/
+.devdata/
