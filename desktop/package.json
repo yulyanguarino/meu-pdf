@@ -1,7 +1,7 @@
 {
   "name": "nossopdf",
   "productName": "NossoPDF",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Editor de PDF da empresa",
   "author": "NossoPDF",
   "private": true,
