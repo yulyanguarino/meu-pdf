@@ -27,7 +27,7 @@ export default function App() {
   const hasDoc = useEditor((s) => s.pages.length > 0);
   const fileName = useEditor((s) => s.fileName);
   const dirty = useEditor((s) => s.dirty);
-  const { sidebarOpen, propertiesOpen } = useSettings();
+  const { sidebarOpen, propertiesOpen, theme } = useSettings();
   const { dialog, openDialog, sidebarTab, setSidebarTab } = useUi();
 
   // Files passed by the OS ("Open with NossoPDF") or a second app instance.
@@ -94,7 +94,7 @@ export default function App() {
       <SplitDialog open={dialog === "split"} onOpenChange={close} />
       <SettingsDialog open={dialog === "settings"} onOpenChange={close} />
       <ShortcutsDialog open={dialog === "shortcuts"} onOpenChange={close} />
-      <Toaster position="bottom-right" richColors closeButton theme="system" />
+      <Toaster position="bottom-right" richColors closeButton theme={theme} />
     </TooltipProvider>
   );
 }
