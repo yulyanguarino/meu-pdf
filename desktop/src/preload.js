@@ -10,6 +10,15 @@ contextBridge.exposeInMainWorld("nossopdf", {
   takePendingFiles: () => ipcRenderer.invoke("take-pending-files"),
   getPathForFile: (file) => webUtils.getPathForFile(file),
   setTitle: (title) => ipcRenderer.send("set-title", title),
+  getVersion: () => ipcRenderer.invoke("app-version"),
+  getUpdateStatus: () => ipcRenderer.invoke("update-status"),
+  checkForUpdates: () => ipcRenderer.invoke("check-for-updates"),
+  installUpdate: () => ipcRenderer.send("install-update"),
+  onUpdateStatus: (callback) => {
+    const listener = (_event, status) => callback(status);
+    ipcRenderer.on("update-status", listener);
+    return () => ipcRenderer.removeListener("update-status", listener);
+  },
   onOpenFiles: (callback) => {
     const listener = (_event, paths) => callback(paths);
     ipcRenderer.on("open-files", listener);

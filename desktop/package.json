@@ -69,6 +69,17 @@
         "role": "Editor",
         "icon": "build/icon.ico"
       }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "yulyanguarino",
+        "repo": "meu-pdf",
+        "releaseType": "release"
+      }
     ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

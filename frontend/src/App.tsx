@@ -14,6 +14,7 @@ import { TooltipProvider } from "./components/ui/Tooltip";
 import { useFileDrop } from "./hooks/useFileDrop";
 import { useShortcuts } from "./hooks/useShortcuts";
 import { useTheme } from "./hooks/useTheme";
+import { useUpdates } from "./hooks/useUpdates";
 import { openFromPaths } from "./lib/actions";
 import { desktop } from "./lib/platform";
 import { useEditor } from "./store/editor";
@@ -24,6 +25,7 @@ export default function App() {
   useTheme();
   useShortcuts();
   const dragging = useFileDrop();
+  const updateStatus = useUpdates();
   const hasDoc = useEditor((s) => s.pages.length > 0);
   const fileName = useEditor((s) => s.fileName);
   const dirty = useEditor((s) => s.dirty);
@@ -92,7 +94,11 @@ export default function App() {
       )}
 
       <SplitDialog open={dialog === "split"} onOpenChange={close} />
-      <SettingsDialog open={dialog === "settings"} onOpenChange={close} />
+      <SettingsDialog
+        open={dialog === "settings"}
+        onOpenChange={close}
+        updateStatus={updateStatus}
+      />
       <ShortcutsDialog open={dialog === "shortcuts"} onOpenChange={close} />
       <Toaster position="bottom-right" richColors closeButton theme={theme} />
     </TooltipProvider>

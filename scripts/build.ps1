@@ -1,6 +1,7 @@
 ﻿# Builds the Windows installer: release\NossoPDF-Setup-<version>.exe
 #   1. tests  2. frontend (Vite)  3. backend (PyInstaller)  4. installer (electron-builder)
-param([switch]$SkipTests)
+#   -Publish uploads the installer to GitHub Releases (needs GH_TOKEN).
+param([switch]$SkipTests, [switch]$Publish)
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path (Join-Path $PSScriptRoot "..")
 
@@ -26,7 +27,10 @@ try {
         try { & .\.venv\Scripts\pyinstaller nossopdf-backend.spec --noconfirm --log-level WARN }
         finally { Pop-Location }
     }
-    Step "Instalador" { npm --prefix desktop run dist }
+    Step "Instalador" {
+        if ($Publish) { npm --prefix desktop run dist -- --publish always }
+        else { npm --prefix desktop run dist -- --publish never }
+    }
     $setup = Get-ChildItem release\*.exe | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     Write-Host "`nPronto: $($setup.FullName)" -ForegroundColor Green
 } finally {

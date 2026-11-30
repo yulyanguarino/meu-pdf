@@ -14,7 +14,8 @@
     "test:backend": "cd backend && .venv\\Scripts\\python -m pytest -q",
     "test:frontend": "npm --prefix frontend test",
     "lint": "cd backend && .venv\\Scripts\\ruff check . && cd .. && npm --prefix frontend run lint",
-    "build": "powershell -ExecutionPolicy Bypass -File scripts/build.ps1"
+    "build": "powershell -ExecutionPolicy Bypass -File scripts/build.ps1",
+    "release": "powershell -ExecutionPolicy Bypass -File scripts/release.ps1"
   },
   "devDependencies": {
     "concurrently": "^10.0.7",

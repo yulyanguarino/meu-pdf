@@ -1,0 +1,50 @@
+# Builds the Windows installer and publishes it as a GitHub Release when a
+# version tag (v1.2.3) is pushed. Installed copies of NossoPDF pick it up
+# automatically (electron-updater).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check that the tag matches the app version
+        shell: pwsh
+        run: |
+          $version = (Get-Content desktop/package.json | ConvertFrom-Json).version
+          if ("v$version" -ne "${{ github.ref_name }}") {
+            throw "Tag ${{ github.ref_name }} differs from desktop/package.json version $version"
+          }
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          npm ci
+          npm ci --prefix frontend
+          npm ci --prefix desktop
+          python -m venv backend/.venv
+          backend/.venv/Scripts/python -m pip install --upgrade pip
+          backend/.venv/Scripts/pip install -r backend/requirements-dev.txt
+
+      - name: Test, build and publish
+        shell: pwsh
+        env:
+          # Token allowed to create releases in the repository configured in desktop/package.json.
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN || secrets.GITHUB_TOKEN }}
+        run: ./scripts/build.ps1 -Publish

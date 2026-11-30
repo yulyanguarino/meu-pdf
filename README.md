@@ -63,6 +63,25 @@ Resultado: `release\NossoPDF-Setup-<versão>.exe`. Ele instala sem precisar de P
 O instalador não tem assinatura de código. Na primeira instalação o Windows SmartScreen
 pode avisar: clique em **Mais informações → Executar assim mesmo**.
 
+## Branches e atualizações automáticas
+
+- `main`: produção. Só recebe código testado.
+- `teste`: onde as modificações são feitas e testadas (modo navegador: `npm run dev:web`).
+
+Quando uma modificação estiver aprovada em `teste`, junte em `main` e publique a versão:
+
+```powershell
+git checkout main
+git merge teste
+npm run release -- 0.2.0     # aumenta a versão, cria a tag v0.2.0 e envia ao GitHub
+```
+
+O GitHub Actions ([.github/workflows/release.yml](.github/workflows/release.yml)) roda os
+testes, gera o instalador e publica em **Releases**. Cada NossoPDF instalado verifica
+novas versões ao abrir e a cada 4 horas, baixa em segundo plano e mostra
+"Reiniciar agora". Se o usuário não reiniciar, instala ao fechar o programa. Em
+**Configurações** aparece a versão instalada e o botão "Verificar".
+
 ## Licenças
 
 O PyMuPDF é licenciado sob AGPL. Para uso interno isso não é problema. Se o NossoPDF for

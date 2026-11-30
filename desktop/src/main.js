@@ -2,6 +2,7 @@
 const { app, BrowserWindow, dialog, ipcMain, shell, Menu } = require("electron");
 const path = require("node:path");
 const { startBundledBackend } = require("./backend");
+const updater = require("./updater");
 
 const DEV = process.env.NOSSOPDF_DEV === "1";
 const DEV_FRONTEND = "http://localhost:5173";
@@ -75,6 +76,7 @@ async function start() {
   }
 
   await mainWindow.loadURL(DEV ? DEV_FRONTEND : `${backend.baseUrl}/`);
+  updater.initUpdater((status) => mainWindow?.webContents.send("update-status", status));
   if (DEV) mainWindow.webContents.openDevTools({ mode: "detach" });
 }
 
@@ -144,6 +146,11 @@ function registerIpc() {
     pendingFiles = [];
     return files;
   });
+
+  ipcMain.handle("app-version", () => app.getVersion());
+  ipcMain.handle("update-status", () => updater.getUpdateStatus());
+  ipcMain.handle("check-for-updates", () => updater.checkForUpdates());
+  ipcMain.on("install-update", () => updater.installUpdate());
 
   ipcMain.on("set-title", (_e, title) => {
     if (mainWindow && typeof title === "string") mainWindow.setTitle(title);

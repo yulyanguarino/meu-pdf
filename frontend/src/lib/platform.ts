@@ -3,6 +3,13 @@
  * the fallbacks use file inputs and downloads instead of native dialogs.
  */
 
+export interface UpdateStatus {
+  state: "idle" | "disabled" | "checking" | "up-to-date" | "downloading" | "ready" | "error";
+  version: string | null;
+  percent: number;
+  message: string | null;
+}
+
 export interface BackendInfo {
   baseUrl: string;
   token: string | null;
@@ -18,6 +25,11 @@ interface DesktopBridge {
   takePendingFiles(): Promise<string[]>;
   onOpenFiles(callback: (paths: string[]) => void): () => void;
   setTitle(title: string): void;
+  getVersion(): Promise<string>;
+  getUpdateStatus(): Promise<UpdateStatus>;
+  checkForUpdates(): Promise<void>;
+  installUpdate(): void;
+  onUpdateStatus(callback: (status: UpdateStatus) => void): () => void;
 }
 
 declare global {
